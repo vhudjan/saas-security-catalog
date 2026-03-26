@@ -2,7 +2,7 @@
 node_modules/
 
 # Generated files
-index.json
+# index.json is committed for consumers to fetch
 
 # OS files
 .DS_Store

@@ -1,0 +1,555 @@
+{
+  "generated_at": "2026-03-26T12:12:20.761Z",
+  "count": 17,
+  "apps": [
+    {
+      "slug": "1password",
+      "name": "1Password",
+      "vendor": "1Password",
+      "category": "security",
+      "icon": {
+        "simple_icons_slug": "1password",
+        "color": "#0094F5"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "business",
+        "oidc": true
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "business"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr",
+        "hipaa"
+      ],
+      "risk_level": "critical",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "aws",
+      "name": "Amazon Web Services",
+      "vendor": "Amazon",
+      "category": "cloud_infrastructure",
+      "icon": {
+        "simple_icons_slug": "amazonwebservices",
+        "color": "#232F3E"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "standard",
+        "oidc": true
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "standard"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "iso27017",
+        "iso27018",
+        "gdpr",
+        "hipaa",
+        "pci_dss",
+        "fedramp_high"
+      ],
+      "risk_level": "critical",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "datadog",
+      "name": "Datadog",
+      "vendor": "Datadog",
+      "category": "analytics",
+      "icon": {
+        "simple_icons_slug": "datadog",
+        "color": "#632CA6"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "pro",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "enterprise"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr",
+        "hipaa",
+        "pci_dss",
+        "fedramp_moderate"
+      ],
+      "risk_level": "sensitive",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "dropbox",
+      "name": "Dropbox",
+      "vendor": "Dropbox",
+      "category": "productivity",
+      "icon": {
+        "simple_icons_slug": "dropbox",
+        "color": "#0061FF"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "advanced",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "advanced"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr",
+        "hipaa"
+      ],
+      "risk_level": "standard",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "vendor": "Figma (Adobe)",
+      "category": "design",
+      "icon": {
+        "simple_icons_slug": "figma",
+        "color": "#F24E1E"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "organization",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "organization"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr",
+        "ccpa"
+      ],
+      "risk_level": "standard",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "vendor": "Microsoft",
+      "category": "development",
+      "icon": {
+        "simple_icons_slug": "github",
+        "color": "#181717"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "enterprise",
+        "oidc": true
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "enterprise"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "fedramp_moderate",
+        "gdpr"
+      ],
+      "risk_level": "critical",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "google-workspace",
+      "name": "Google Workspace",
+      "vendor": "Google",
+      "category": "productivity",
+      "icon": {
+        "simple_icons_slug": "google",
+        "color": "#4285F4"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "business_starter",
+        "oidc": true
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "business_starter"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "iso27017",
+        "iso27018",
+        "gdpr",
+        "hipaa",
+        "fedramp_high"
+      ],
+      "risk_level": "sensitive",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "vendor": "HubSpot",
+      "category": "crm",
+      "icon": {
+        "simple_icons_slug": "hubspot",
+        "color": "#FF7A59"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "enterprise",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "enterprise"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr"
+      ],
+      "risk_level": "sensitive",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "vendor": "Intercom",
+      "category": "customer_support",
+      "icon": {
+        "simple_icons_slug": "intercom",
+        "color": "#6AFDEF"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "pro",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "premium"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr",
+        "hipaa"
+      ],
+      "risk_level": "sensitive",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "jira",
+      "name": "Jira",
+      "vendor": "Atlassian",
+      "category": "project_management",
+      "icon": {
+        "simple_icons_slug": "jira",
+        "color": "#0052CC"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "standard",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "standard"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "iso27018",
+        "gdpr",
+        "hipaa",
+        "fedramp_moderate"
+      ],
+      "risk_level": "standard",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "linear",
+      "name": "Linear",
+      "vendor": "Linear",
+      "category": "project_management",
+      "icon": {
+        "simple_icons_slug": "linear",
+        "color": "#5E6AD2"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "plus",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": false
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "enterprise"
+      },
+      "certifications": [
+        "soc2_type2",
+        "gdpr"
+      ],
+      "risk_level": "standard",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365",
+      "vendor": "Microsoft",
+      "category": "productivity",
+      "icon": {
+        "simple_icons_slug": "microsoft",
+        "color": "#5E5E5E"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "business_basic",
+        "oidc": true
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "business_basic"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "iso27017",
+        "iso27018",
+        "gdpr",
+        "hipaa",
+        "fedramp_high",
+        "pci_dss"
+      ],
+      "risk_level": "sensitive",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "vendor": "Notion Labs",
+      "category": "productivity",
+      "icon": {
+        "simple_icons_slug": "notion",
+        "color": "#000000"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "business",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": false
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "enterprise"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr",
+        "ccpa"
+      ],
+      "risk_level": "standard",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "okta",
+      "name": "Okta",
+      "vendor": "Okta",
+      "category": "security",
+      "icon": {
+        "simple_icons_slug": "okta",
+        "color": "#007DC1"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "standard",
+        "oidc": true
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "standard"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "iso27017",
+        "iso27018",
+        "gdpr",
+        "hipaa",
+        "fedramp_high"
+      ],
+      "risk_level": "critical",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "vendor": "Salesforce",
+      "category": "crm",
+      "icon": {
+        "simple_icons_slug": "salesforce",
+        "color": "#00A1E0"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "essentials",
+        "oidc": true
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "enterprise"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "iso27017",
+        "iso27018",
+        "gdpr",
+        "hipaa",
+        "pci_dss",
+        "fedramp_moderate"
+      ],
+      "risk_level": "sensitive",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "vendor": "Salesforce",
+      "category": "communication",
+      "icon": {
+        "simple_icons_slug": "slack",
+        "color": "#4A154B"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "business_plus",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "business_plus"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "iso27017",
+        "iso27018",
+        "gdpr",
+        "hipaa"
+      ],
+      "risk_level": "standard",
+      "last_verified": "2026-03-25"
+    },
+    {
+      "slug": "zoom",
+      "name": "Zoom",
+      "vendor": "Zoom Video Communications",
+      "category": "communication",
+      "icon": {
+        "simple_icons_slug": "zoom",
+        "color": "#0B5CFF"
+      },
+      "sso": {
+        "saml": true,
+        "saml_min_tier": "business",
+        "oidc": false
+      },
+      "mfa": {
+        "supported": true,
+        "enforceable": true
+      },
+      "scim": {
+        "supported": true,
+        "min_tier": "business"
+      },
+      "certifications": [
+        "soc2_type2",
+        "iso27001",
+        "gdpr",
+        "hipaa",
+        "fedramp_moderate"
+      ],
+      "risk_level": "standard",
+      "last_verified": "2026-03-25"
+    }
+  ]
+}
