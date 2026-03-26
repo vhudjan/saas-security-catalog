@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/saas-security-catalog/schema/v1.json",
+  "title": "SaaS Application Security Profile",
+  "description": "Schema for documenting SaaS application security capabilities by pricing tier",
+  "type": "object",
+  "required": ["slug", "name", "vendor", "category", "authentication"],
+
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL-safe identifier (lowercase, hyphens only)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the application"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "Company that owns/develops the application"
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "description": "Official website URL"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "communication",
+        "productivity",
+        "development",
+        "crm",
+        "cloud_infrastructure",
+        "security",
+        "hr",
+        "finance",
+        "marketing",
+        "analytics",
+        "design",
+        "project_management",
+        "customer_support",
+        "sales",
+        "legal",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Brief description of what the app does"
+    },
+
+    "icon": {
+      "type": "object",
+      "properties": {
+        "simple_icons_slug": {
+          "type": "string",
+          "description": "Slug from simpleicons.org (e.g., 'slack', 'github')"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Brand color in hex format"
+        }
+      }
+    },
+
+    "pricing_tiers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of pricing tiers from lowest to highest (e.g., ['free', 'pro', 'enterprise'])"
+    },
+
+    "authentication": {
+      "type": "object",
+      "description": "Authentication capabilities",
+      "properties": {
+        "sso": {
+          "type": "object",
+          "properties": {
+            "saml": { "$ref": "#/$defs/ssoMethod" },
+            "oidc": { "$ref": "#/$defs/ssoMethod" },
+            "google_workspace": { "$ref": "#/$defs/ssoMethod" },
+            "microsoft_entra": { "$ref": "#/$defs/ssoMethod" },
+            "okta": { "$ref": "#/$defs/ssoMethod" }
+          }
+        },
+        "mfa": { "$ref": "#/$defs/mfaConfig" },
+        "password": { "$ref": "#/$defs/passwordConfig" },
+        "session": { "$ref": "#/$defs/sessionConfig" }
+      }
+    },
+
+    "provisioning": {
+      "type": "object",
+      "properties": {
+        "scim": {
+          "type": "object",
+          "properties": {
+            "supported": { "type": "boolean" },
+            "min_tier": { "type": "string" },
+            "version": { "type": "string" },
+            "docs_url": { "type": "string", "format": "uri" }
+          }
+        },
+        "jit": {
+          "type": "object",
+          "properties": {
+            "supported": { "type": "boolean" },
+            "min_tier": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "security_features": {
+      "type": "object",
+      "properties": {
+        "audit_logs": {
+          "type": "object",
+          "properties": {
+            "supported": { "type": "boolean" },
+            "min_tier": { "type": "string" },
+            "retention_days": { "type": "integer" },
+            "export_formats": { "type": "array", "items": { "type": "string" } },
+            "siem_integration": { "type": "boolean" }
+          }
+        },
+        "dlp": {
+          "type": "object",
+          "properties": {
+            "supported": { "type": "boolean" },
+            "min_tier": { "type": "string" }
+          }
+        },
+        "ip_allowlist": {
+          "type": "object",
+          "properties": {
+            "supported": { "type": "boolean" },
+            "min_tier": { "type": "string" }
+          }
+        },
+        "domain_claiming": {
+          "type": "object",
+          "properties": {
+            "supported": { "type": "boolean" },
+            "min_tier": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "soc2_type1",
+              "soc2_type2",
+              "iso27001",
+              "iso27017",
+              "iso27018",
+              "gdpr",
+              "hipaa",
+              "pci_dss",
+              "fedramp_low",
+              "fedramp_moderate",
+              "fedramp_high",
+              "ccpa",
+              "vpat",
+              "csa_star"
+            ]
+          }
+        },
+        "data_residency": {
+          "type": "object",
+          "properties": {
+            "supported": { "type": "boolean" },
+            "regions": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "hipaa_baa_available": { "type": "boolean" },
+        "dpa_available": { "type": "boolean" }
+      }
+    },
+
+    "data_classification": {
+      "type": "object",
+      "properties": {
+        "typical_data_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "messages",
+              "files",
+              "documents",
+              "pii",
+              "phi",
+              "financial",
+              "credentials",
+              "source_code",
+              "customer_data",
+              "employee_data",
+              "analytics",
+              "logs"
+            ]
+          }
+        },
+        "default_risk_level": {
+          "type": "string",
+          "enum": ["low", "standard", "sensitive", "critical"]
+        }
+      }
+    },
+
+    "metadata": {
+      "type": "object",
+      "required": ["last_verified"],
+      "properties": {
+        "last_verified": {
+          "type": "string",
+          "format": "date",
+          "description": "Date when this information was last verified (YYYY-MM-DD)"
+        },
+        "verified_by": {
+          "type": "string",
+          "description": "Who verified (GitHub username or 'community')"
+        },
+        "source_urls": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" },
+          "description": "URLs used to verify this information"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any additional notes or caveats"
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "ssoMethod": {
+      "type": "object",
+      "properties": {
+        "supported": { "type": "boolean" },
+        "min_tier": { "type": "string" },
+        "idp_initiated": { "type": "boolean" },
+        "sp_initiated": { "type": "boolean" },
+        "jit_provisioning": { "type": "boolean" },
+        "docs_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "mfaConfig": {
+      "type": "object",
+      "properties": {
+        "supported": { "type": "boolean" },
+        "min_tier": { "type": "string" },
+        "enforceable": { "type": "boolean" },
+        "enforce_min_tier": { "type": "string" },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["totp", "sms", "email", "push", "webauthn", "passkeys", "hardware_keys"]
+          }
+        }
+      }
+    },
+    "passwordConfig": {
+      "type": "object",
+      "properties": {
+        "complexity_rules": { "type": "boolean" },
+        "min_tier_for_policy": { "type": "string" },
+        "can_disable": { "type": "boolean" },
+        "disable_min_tier": { "type": "string" }
+      }
+    },
+    "sessionConfig": {
+      "type": "object",
+      "properties": {
+        "configurable_timeout": { "type": "boolean" },
+        "timeout_min_tier": { "type": "string" },
+        "forced_logout": { "type": "boolean" },
+        "concurrent_session_limit": { "type": "boolean" }
+      }
+    }
+  }
+}

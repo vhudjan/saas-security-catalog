@@ -1,0 +1,110 @@
+{
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "vendor": "Dropbox",
+  "website": "https://dropbox.com",
+  "category": "productivity",
+  "description": "Cloud file storage and sharing platform with collaboration features",
+
+  "icon": {
+    "simple_icons_slug": "dropbox",
+    "color": "#0061FF"
+  },
+
+  "pricing_tiers": ["basic", "plus", "professional", "standard", "advanced", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "advanced",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://help.dropbox.com/account-access/single-sign-on"
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "basic"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "basic",
+      "enforceable": true,
+      "enforce_min_tier": "standard",
+      "methods": ["totp", "sms", "hardware_keys"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "standard",
+      "can_disable": true,
+      "disable_min_tier": "advanced"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "advanced",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "advanced",
+      "version": "2.0",
+      "docs_url": "https://help.dropbox.com/account-access/scim-provisioning"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "advanced"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "standard",
+      "retention_days": 180,
+      "export_formats": ["csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "standard"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "gdpr", "hipaa"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "au", "jp"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["files", "documents", "pii", "financial"],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.dropbox.com/plans",
+      "https://www.dropbox.com/security",
+      "https://help.dropbox.com/account-access/single-sign-on"
+    ]
+  }
+}

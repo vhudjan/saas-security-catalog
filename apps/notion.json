@@ -1,0 +1,107 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "vendor": "Notion Labs",
+  "website": "https://notion.so",
+  "category": "productivity",
+  "description": "All-in-one workspace for notes, docs, wikis, and project management",
+
+  "icon": {
+    "simple_icons_slug": "notion",
+    "color": "#000000"
+  },
+
+  "pricing_tiers": ["free", "plus", "business", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "business",
+        "idp_initiated": false,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://www.notion.so/help/saml-single-sign-on-sso"
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "free",
+        "docs_url": "https://www.notion.so/help/log-in-and-out-of-notion"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": false,
+      "methods": ["totp"]
+    },
+    "password": {
+      "complexity_rules": false,
+      "can_disable": true,
+      "disable_min_tier": "business"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "enterprise",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "version": "2.0",
+      "docs_url": "https://www.notion.so/help/provision-users-with-scim"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "business"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "retention_days": 90,
+      "export_formats": ["csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": false
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "business"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "gdpr", "ccpa"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["documents", "pii", "files", "customer_data"],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.notion.so/pricing",
+      "https://www.notion.so/security",
+      "https://www.notion.so/help/saml-single-sign-on-sso"
+    ]
+  }
+}

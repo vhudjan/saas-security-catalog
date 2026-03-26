@@ -1,0 +1,114 @@
+{
+  "slug": "jira",
+  "name": "Jira",
+  "vendor": "Atlassian",
+  "website": "https://www.atlassian.com/software/jira",
+  "category": "project_management",
+  "description": "Issue tracking and project management software for agile teams",
+
+  "icon": {
+    "simple_icons_slug": "jira",
+    "color": "#0052CC"
+  },
+
+  "pricing_tiers": ["free", "standard", "premium", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "standard",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-access/"
+      },
+      "oidc": {
+        "supported": false
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "free"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": true,
+      "enforce_min_tier": "standard",
+      "methods": ["totp", "webauthn"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "standard",
+      "can_disable": true,
+      "disable_min_tier": "standard"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "standard",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "standard",
+      "version": "2.0",
+      "docs_url": "https://support.atlassian.com/security-and-access-policies/docs/configure-user-provisioning-with-your-identity-provider/"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "standard"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "standard",
+      "retention_days": 180,
+      "export_formats": ["csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "premium"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "standard"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "iso27018", "gdpr", "hipaa", "fedramp_moderate"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "au", "de"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["documents", "pii", "customer_data", "files"],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.atlassian.com/software/jira/pricing",
+      "https://www.atlassian.com/trust/security",
+      "https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-access/"
+    ],
+    "notes": "SSO requires Atlassian Access subscription on top of Jira license for Standard tier"
+  }
+}

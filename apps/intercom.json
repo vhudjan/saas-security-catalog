@@ -1,0 +1,109 @@
+{
+  "slug": "intercom",
+  "name": "Intercom",
+  "vendor": "Intercom",
+  "website": "https://intercom.com",
+  "category": "customer_support",
+  "description": "Customer messaging platform with live chat, bots, and help desk features",
+
+  "icon": {
+    "simple_icons_slug": "intercom",
+    "color": "#6AFDEF"
+  },
+
+  "pricing_tiers": ["starter", "pro", "premium"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "pro",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://www.intercom.com/help/en/articles/1150279-set-up-saml-sso"
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "starter"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "starter",
+      "enforceable": true,
+      "enforce_min_tier": "pro",
+      "methods": ["totp", "sms"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "starter",
+      "can_disable": true,
+      "disable_min_tier": "pro"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "pro",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "premium",
+      "version": "2.0",
+      "docs_url": "https://www.intercom.com/help/en/articles/3946368-set-up-scim-provisioning"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "pro"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "pro",
+      "retention_days": 90,
+      "export_formats": ["csv"],
+      "siem_integration": false
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "premium"
+    },
+    "domain_claiming": {
+      "supported": false
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "gdpr", "hipaa"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "au"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["customer_data", "pii", "messages"],
+    "default_risk_level": "sensitive"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.intercom.com/pricing",
+      "https://www.intercom.com/security",
+      "https://www.intercom.com/help/en/articles/1150279-set-up-saml-sso"
+    ],
+    "notes": "Contains customer conversations which may include sensitive support data"
+  }
+}

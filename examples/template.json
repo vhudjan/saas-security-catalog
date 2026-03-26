@@ -1,0 +1,112 @@
+{
+  "slug": "app-name",
+  "name": "App Name",
+  "vendor": "Vendor Name",
+  "website": "https://example.com",
+  "category": "other",
+  "description": "Brief description of what the app does (max 500 chars)",
+
+  "icon": {
+    "simple_icons_slug": "check_simpleicons_org_for_slug",
+    "color": "#000000"
+  },
+
+  "pricing_tiers": ["free", "pro", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": false,
+        "min_tier": null,
+        "idp_initiated": null,
+        "sp_initiated": null,
+        "jit_provisioning": null,
+        "docs_url": null
+      },
+      "oidc": {
+        "supported": false
+      },
+      "google_workspace": {
+        "supported": false
+      }
+    },
+    "mfa": {
+      "supported": false,
+      "min_tier": null,
+      "enforceable": false,
+      "enforce_min_tier": null,
+      "methods": []
+    },
+    "password": {
+      "complexity_rules": false,
+      "min_tier_for_policy": null,
+      "can_disable": false,
+      "disable_min_tier": null
+    },
+    "session": {
+      "configurable_timeout": false,
+      "timeout_min_tier": null,
+      "forced_logout": false
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": false,
+      "min_tier": null,
+      "version": null,
+      "docs_url": null
+    },
+    "jit": {
+      "supported": false,
+      "min_tier": null
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": false,
+      "min_tier": null,
+      "retention_days": null,
+      "export_formats": [],
+      "siem_integration": false
+    },
+    "dlp": {
+      "supported": false,
+      "min_tier": null
+    },
+    "ip_allowlist": {
+      "supported": false,
+      "min_tier": null
+    },
+    "domain_claiming": {
+      "supported": false,
+      "min_tier": null
+    }
+  },
+
+  "compliance": {
+    "certifications": [],
+    "data_residency": {
+      "supported": false,
+      "regions": []
+    },
+    "hipaa_baa_available": false,
+    "dpa_available": false
+  },
+
+  "data_classification": {
+    "typical_data_types": [],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "YYYY-MM-DD",
+    "verified_by": "your_github_username",
+    "source_urls": [
+      "https://example.com/pricing",
+      "https://example.com/security"
+    ],
+    "notes": "Any caveats or additional context"
+  }
+}

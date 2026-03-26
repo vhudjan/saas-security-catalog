@@ -1,0 +1,112 @@
+{
+  "slug": "google-workspace",
+  "name": "Google Workspace",
+  "vendor": "Google",
+  "website": "https://workspace.google.com",
+  "category": "productivity",
+  "description": "Suite of cloud productivity and collaboration tools including Gmail, Drive, Docs, Sheets, and Meet",
+
+  "icon": {
+    "simple_icons_slug": "google",
+    "color": "#4285F4"
+  },
+
+  "pricing_tiers": ["business_starter", "business_standard", "business_plus", "enterprise_standard", "enterprise_plus"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "business_starter",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://support.google.com/a/answer/60224"
+      },
+      "oidc": {
+        "supported": true,
+        "min_tier": "business_starter"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "business_starter",
+      "enforceable": true,
+      "enforce_min_tier": "business_starter",
+      "methods": ["totp", "push", "sms", "webauthn", "passkeys", "hardware_keys"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "business_starter",
+      "can_disable": true,
+      "disable_min_tier": "business_starter"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "business_starter",
+      "forced_logout": true,
+      "concurrent_session_limit": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "business_starter",
+      "version": "2.0",
+      "docs_url": "https://support.google.com/a/answer/7521129"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "business_starter"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "business_starter",
+      "retention_days": 180,
+      "export_formats": ["csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "enterprise_standard"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "enterprise_standard"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "business_starter"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "iso27017", "iso27018", "gdpr", "hipaa", "fedramp_high"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["messages", "documents", "files", "pii", "customer_data", "financial"],
+    "default_risk_level": "sensitive"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://workspace.google.com/pricing.html",
+      "https://workspace.google.com/security/",
+      "https://support.google.com/a/answer/60224"
+    ],
+    "notes": "Often used as the IdP for other SaaS apps"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "salesforce",
+  "name": "Salesforce",
+  "vendor": "Salesforce",
+  "website": "https://salesforce.com",
+  "category": "crm",
+  "description": "Customer relationship management platform for sales, service, and marketing",
+
+  "icon": {
+    "simple_icons_slug": "salesforce",
+    "color": "#00A1E0"
+  },
+
+  "pricing_tiers": ["essentials", "professional", "enterprise", "unlimited"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "essentials",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://help.salesforce.com/s/articleView?id=sf.sso_saml.htm"
+      },
+      "oidc": {
+        "supported": true,
+        "min_tier": "essentials",
+        "docs_url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_using_openid_connect.htm"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "essentials",
+      "enforceable": true,
+      "enforce_min_tier": "essentials",
+      "methods": ["totp", "push", "webauthn", "hardware_keys"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "essentials",
+      "can_disable": true,
+      "disable_min_tier": "essentials"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "essentials",
+      "forced_logout": true,
+      "concurrent_session_limit": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "version": "2.0",
+      "docs_url": "https://help.salesforce.com/s/articleView?id=sf.identity_scim_overview.htm"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "essentials"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "retention_days": 180,
+      "export_formats": ["csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "unlimited"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "essentials"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "enterprise"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "iso27017", "iso27018", "gdpr", "hipaa", "pci_dss", "fedramp_moderate"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "de", "au", "jp", "uk", "ca", "in"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["customer_data", "pii", "financial", "documents"],
+    "default_risk_level": "sensitive"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.salesforce.com/editions-pricing/sales-cloud/",
+      "https://trust.salesforce.com/",
+      "https://help.salesforce.com/s/articleView?id=sf.security_overview.htm"
+    ],
+    "notes": "SSO available on all tiers but MFA is mandatory as of Feb 2022"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "slug": "slack",
+  "name": "Slack",
+  "vendor": "Salesforce",
+  "website": "https://slack.com",
+  "category": "communication",
+  "description": "Team messaging and collaboration platform with channels, direct messages, and integrations",
+
+  "icon": {
+    "simple_icons_slug": "slack",
+    "color": "#4A154B"
+  },
+
+  "pricing_tiers": ["free", "pro", "business_plus", "enterprise_grid"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "business_plus",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://slack.com/help/articles/212572638-Manage-SAML-single-sign-on"
+      },
+      "oidc": {
+        "supported": false
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "pro",
+        "docs_url": "https://slack.com/help/articles/403451837634-Sign-in-to-Slack-with-Google"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": true,
+      "enforce_min_tier": "business_plus",
+      "methods": ["totp", "sms"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "enterprise_grid",
+      "can_disable": true,
+      "disable_min_tier": "enterprise_grid"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "enterprise_grid",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "business_plus",
+      "version": "2.0",
+      "docs_url": "https://api.slack.com/scim"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "business_plus"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "business_plus",
+      "retention_days": 365,
+      "export_formats": ["json", "csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "enterprise_grid"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "enterprise_grid"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "enterprise_grid"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "iso27017", "iso27018", "gdpr", "hipaa"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "au", "jp", "de"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["messages", "files", "pii", "credentials"],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://slack.com/pricing",
+      "https://slack.com/trust/security",
+      "https://slack.com/enterprise"
+    ]
+  }
+}

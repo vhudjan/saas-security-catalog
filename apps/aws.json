@@ -1,0 +1,111 @@
+{
+  "slug": "aws",
+  "name": "Amazon Web Services",
+  "vendor": "Amazon",
+  "website": "https://aws.amazon.com",
+  "category": "cloud_infrastructure",
+  "description": "Cloud computing platform providing compute, storage, database, and other infrastructure services",
+
+  "icon": {
+    "simple_icons_slug": "amazonwebservices",
+    "color": "#232F3E"
+  },
+
+  "pricing_tiers": ["standard", "enterprise_support"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "standard",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": false,
+        "docs_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      },
+      "oidc": {
+        "supported": true,
+        "min_tier": "standard"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "standard",
+      "enforceable": true,
+      "enforce_min_tier": "standard",
+      "methods": ["totp", "hardware_keys", "webauthn", "passkeys"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "standard",
+      "can_disable": true,
+      "disable_min_tier": "standard"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "standard",
+      "forced_logout": true,
+      "concurrent_session_limit": false
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "standard",
+      "version": "2.0",
+      "docs_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "standard"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "standard",
+      "retention_days": 90,
+      "export_formats": ["json"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "standard"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "standard"
+    },
+    "domain_claiming": {
+      "supported": false
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "iso27017", "iso27018", "gdpr", "hipaa", "pci_dss", "fedramp_high"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us-east-1", "us-west-2", "eu-west-1", "eu-central-1", "ap-southeast-1", "ap-northeast-1"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["customer_data", "pii", "financial", "source_code", "logs", "credentials"],
+    "default_risk_level": "critical"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://aws.amazon.com/iam/features/",
+      "https://aws.amazon.com/compliance/",
+      "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+    ],
+    "notes": "AWS IAM Identity Center (formerly SSO) is the recommended way to manage access"
+  }
+}

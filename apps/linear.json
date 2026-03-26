@@ -1,0 +1,104 @@
+{
+  "slug": "linear",
+  "name": "Linear",
+  "vendor": "Linear",
+  "website": "https://linear.app",
+  "category": "project_management",
+  "description": "Modern issue tracking and project management for software teams",
+
+  "icon": {
+    "simple_icons_slug": "linear",
+    "color": "#5E6AD2"
+  },
+
+  "pricing_tiers": ["free", "standard", "plus", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "plus",
+        "idp_initiated": false,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://linear.app/docs/saml-sso"
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "free"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": false,
+      "methods": ["totp"]
+    },
+    "password": {
+      "complexity_rules": false,
+      "can_disable": true,
+      "disable_min_tier": "plus"
+    },
+    "session": {
+      "configurable_timeout": false,
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "version": "2.0",
+      "docs_url": "https://linear.app/docs/scim"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "plus"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "plus",
+      "retention_days": 90,
+      "export_formats": ["csv"],
+      "siem_integration": false
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": false
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "plus"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "gdpr"],
+    "data_residency": {
+      "supported": false
+    },
+    "hipaa_baa_available": false,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["documents", "pii"],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://linear.app/pricing",
+      "https://linear.app/security",
+      "https://linear.app/docs/saml-sso"
+    ]
+  }
+}

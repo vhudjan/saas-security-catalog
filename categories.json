@@ -1,0 +1,99 @@
+{
+  "categories": [
+    {
+      "slug": "communication",
+      "name": "Communication",
+      "description": "Messaging, video conferencing, and team communication tools",
+      "examples": ["Slack", "Zoom", "Microsoft Teams", "Discord"]
+    },
+    {
+      "slug": "productivity",
+      "name": "Productivity",
+      "description": "Document editing, file storage, and general productivity suites",
+      "examples": ["Google Workspace", "Microsoft 365", "Notion", "Dropbox"]
+    },
+    {
+      "slug": "development",
+      "name": "Development",
+      "description": "Code hosting, CI/CD, and developer tools",
+      "examples": ["GitHub", "GitLab", "Bitbucket", "CircleCI"]
+    },
+    {
+      "slug": "crm",
+      "name": "CRM",
+      "description": "Customer relationship management platforms",
+      "examples": ["Salesforce", "HubSpot", "Pipedrive", "Zoho CRM"]
+    },
+    {
+      "slug": "cloud_infrastructure",
+      "name": "Cloud Infrastructure",
+      "description": "Cloud computing, hosting, and infrastructure services",
+      "examples": ["AWS", "Google Cloud", "Microsoft Azure", "DigitalOcean"]
+    },
+    {
+      "slug": "security",
+      "name": "Security",
+      "description": "Identity management, password managers, and security tools",
+      "examples": ["Okta", "1Password", "LastPass", "CrowdStrike"]
+    },
+    {
+      "slug": "hr",
+      "name": "HR",
+      "description": "Human resources, payroll, and employee management",
+      "examples": ["Workday", "BambooHR", "Gusto", "Rippling"]
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "description": "Accounting, billing, and financial management",
+      "examples": ["QuickBooks", "Stripe", "Brex", "Expensify"]
+    },
+    {
+      "slug": "marketing",
+      "name": "Marketing",
+      "description": "Marketing automation, email, and advertising tools",
+      "examples": ["Mailchimp", "Marketo", "Pardot", "Klaviyo"]
+    },
+    {
+      "slug": "analytics",
+      "name": "Analytics",
+      "description": "Data analytics, monitoring, and business intelligence",
+      "examples": ["Datadog", "Mixpanel", "Amplitude", "Tableau"]
+    },
+    {
+      "slug": "design",
+      "name": "Design",
+      "description": "Design tools, prototyping, and creative software",
+      "examples": ["Figma", "Canva", "Adobe Creative Cloud", "Sketch"]
+    },
+    {
+      "slug": "project_management",
+      "name": "Project Management",
+      "description": "Task tracking, project planning, and team coordination",
+      "examples": ["Jira", "Asana", "Linear", "Monday.com"]
+    },
+    {
+      "slug": "customer_support",
+      "name": "Customer Support",
+      "description": "Help desk, ticketing, and customer service platforms",
+      "examples": ["Intercom", "Zendesk", "Freshdesk", "Help Scout"]
+    },
+    {
+      "slug": "sales",
+      "name": "Sales",
+      "description": "Sales enablement, prospecting, and deal management",
+      "examples": ["Gong", "Outreach", "Salesloft", "Apollo"]
+    },
+    {
+      "slug": "legal",
+      "name": "Legal",
+      "description": "Contract management, e-signature, and legal tools",
+      "examples": ["DocuSign", "PandaDoc", "Ironclad", "ContractPodAi"]
+    },
+    {
+      "slug": "other",
+      "name": "Other",
+      "description": "Applications that don't fit other categories"
+    }
+  ]
+}

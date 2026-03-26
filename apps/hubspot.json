@@ -1,0 +1,109 @@
+{
+  "slug": "hubspot",
+  "name": "HubSpot",
+  "vendor": "HubSpot",
+  "website": "https://hubspot.com",
+  "category": "crm",
+  "description": "CRM platform with marketing, sales, service, and content management hubs",
+
+  "icon": {
+    "simple_icons_slug": "hubspot",
+    "color": "#FF7A59"
+  },
+
+  "pricing_tiers": ["free", "starter", "professional", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "enterprise",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://knowledge.hubspot.com/account/set-up-single-sign-on-sso"
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "free"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": true,
+      "enforce_min_tier": "professional",
+      "methods": ["totp", "sms"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "free",
+      "can_disable": true,
+      "disable_min_tier": "enterprise"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "enterprise",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "version": "2.0",
+      "docs_url": "https://knowledge.hubspot.com/account/set-up-scim-provisioning"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "enterprise"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "professional",
+      "retention_days": 90,
+      "export_formats": ["csv"],
+      "siem_integration": false
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "domain_claiming": {
+      "supported": false
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "gdpr"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu"]
+    },
+    "hipaa_baa_available": false,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["customer_data", "pii", "financial", "analytics"],
+    "default_risk_level": "sensitive"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.hubspot.com/pricing",
+      "https://www.hubspot.com/trust/security",
+      "https://knowledge.hubspot.com/account/set-up-single-sign-on-sso"
+    ],
+    "notes": "SSO only available on Enterprise tier. Marketing, Sales, Service, and CMS hubs priced separately."
+  }
+}

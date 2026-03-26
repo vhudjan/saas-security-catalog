@@ -1,0 +1,108 @@
+{
+  "slug": "figma",
+  "name": "Figma",
+  "vendor": "Figma (Adobe)",
+  "website": "https://figma.com",
+  "category": "design",
+  "description": "Collaborative design platform for UI/UX design, prototyping, and design systems",
+
+  "icon": {
+    "simple_icons_slug": "figma",
+    "color": "#F24E1E"
+  },
+
+  "pricing_tiers": ["free", "professional", "organization", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "organization",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://help.figma.com/hc/en-us/articles/360039825134-Set-up-SAML-SSO"
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "free"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": true,
+      "enforce_min_tier": "organization",
+      "methods": ["totp"]
+    },
+    "password": {
+      "complexity_rules": false,
+      "can_disable": true,
+      "disable_min_tier": "organization"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "organization",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "organization",
+      "version": "2.0",
+      "docs_url": "https://help.figma.com/hc/en-us/articles/360039825154-Set-up-SCIM-provisioning"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "organization"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "organization",
+      "retention_days": 365,
+      "export_formats": ["csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "organization"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "gdpr", "ccpa"],
+    "data_residency": {
+      "supported": false
+    },
+    "hipaa_baa_available": false,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["files", "documents", "pii"],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.figma.com/pricing/",
+      "https://www.figma.com/security/",
+      "https://help.figma.com/hc/en-us/articles/360039825134-Set-up-SAML-SSO"
+    ],
+    "notes": "Acquired by Adobe in 2022. Design files may contain sensitive product information."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "saas-security-catalog",
+  "version": "1.0.0",
+  "description": "Community-driven database of SaaS application security capabilities",
+  "main": "index.js",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "generate-index": "node scripts/generate-index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_ORG/saas-security-catalog.git"
+  },
+  "keywords": [
+    "saas",
+    "security",
+    "sso",
+    "mfa",
+    "scim",
+    "catalog",
+    "identity"
+  ],
+  "author": "SaaS Security Catalog Contributors",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/YOUR_ORG/saas-security-catalog/issues"
+  },
+  "homepage": "https://github.com/YOUR_ORG/saas-security-catalog#readme"
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "datadog",
+  "name": "Datadog",
+  "vendor": "Datadog",
+  "website": "https://datadoghq.com",
+  "category": "analytics",
+  "description": "Cloud monitoring and security platform for infrastructure, APM, logs, and security",
+
+  "icon": {
+    "simple_icons_slug": "datadog",
+    "color": "#632CA6"
+  },
+
+  "pricing_tiers": ["free", "pro", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "pro",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://docs.datadoghq.com/account_management/saml/"
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "pro"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": true,
+      "enforce_min_tier": "pro",
+      "methods": ["totp", "webauthn"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "pro",
+      "can_disable": true,
+      "disable_min_tier": "pro"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "pro",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "version": "2.0",
+      "docs_url": "https://docs.datadoghq.com/account_management/scim/"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "pro"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "pro",
+      "retention_days": 90,
+      "export_formats": ["json"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "domain_claiming": {
+      "supported": false
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "gdpr", "hipaa", "pci_dss", "fedramp_moderate"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "us-gov"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["logs", "analytics", "pii", "credentials"],
+    "default_risk_level": "sensitive"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.datadoghq.com/pricing/",
+      "https://www.datadoghq.com/security/",
+      "https://docs.datadoghq.com/account_management/saml/"
+    ],
+    "notes": "May contain sensitive infrastructure and application data including logs with PII"
+  }
+}

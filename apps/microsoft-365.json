@@ -1,0 +1,112 @@
+{
+  "slug": "microsoft-365",
+  "name": "Microsoft 365",
+  "vendor": "Microsoft",
+  "website": "https://www.microsoft.com/microsoft-365",
+  "category": "productivity",
+  "description": "Suite of productivity apps including Outlook, Teams, Word, Excel, PowerPoint, SharePoint, and OneDrive",
+
+  "icon": {
+    "simple_icons_slug": "microsoft",
+    "color": "#5E5E5E"
+  },
+
+  "pricing_tiers": ["business_basic", "business_standard", "business_premium", "e3", "e5"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "business_basic",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/tutorial-list"
+      },
+      "oidc": {
+        "supported": true,
+        "min_tier": "business_basic"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "business_basic",
+      "enforceable": true,
+      "enforce_min_tier": "business_basic",
+      "methods": ["totp", "push", "sms", "email", "webauthn", "passkeys", "hardware_keys"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "business_basic",
+      "can_disable": true,
+      "disable_min_tier": "business_basic"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "business_basic",
+      "forced_logout": true,
+      "concurrent_session_limit": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "business_basic",
+      "version": "2.0",
+      "docs_url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/user-provisioning"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "business_basic"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "business_basic",
+      "retention_days": 90,
+      "export_formats": ["csv", "json"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "business_premium"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "business_premium"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "business_basic"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "iso27017", "iso27018", "gdpr", "hipaa", "fedramp_high", "pci_dss"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "uk", "au", "jp", "ca", "in", "br", "fr", "de", "ch", "kr"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["messages", "documents", "files", "pii", "customer_data", "financial"],
+    "default_risk_level": "sensitive"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-products",
+      "https://www.microsoft.com/en-us/trust-center",
+      "https://learn.microsoft.com/en-us/entra/identity/"
+    ],
+    "notes": "Microsoft Entra ID (formerly Azure AD) handles identity. E5 includes advanced security features."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "zoom",
+  "name": "Zoom",
+  "vendor": "Zoom Video Communications",
+  "website": "https://zoom.us",
+  "category": "communication",
+  "description": "Video conferencing and online meeting platform",
+
+  "icon": {
+    "simple_icons_slug": "zoom",
+    "color": "#0B5CFF"
+  },
+
+  "pricing_tiers": ["basic", "pro", "business", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "business",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060678"
+      },
+      "oidc": {
+        "supported": false
+      },
+      "google_workspace": {
+        "supported": true,
+        "min_tier": "basic"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "basic",
+      "enforceable": true,
+      "enforce_min_tier": "business",
+      "methods": ["totp", "sms"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "pro",
+      "can_disable": true,
+      "disable_min_tier": "business"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "business",
+      "forced_logout": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "business",
+      "version": "2.0",
+      "docs_url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062936"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "business"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "pro",
+      "retention_days": 180,
+      "export_formats": ["csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "business"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "business"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "gdpr", "hipaa", "fedramp_moderate"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "au", "jp", "ca", "in"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["messages", "files", "pii"],
+    "default_risk_level": "standard"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://zoom.us/pricing",
+      "https://explore.zoom.us/en/trust/security/",
+      "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060678"
+    ]
+  }
+}

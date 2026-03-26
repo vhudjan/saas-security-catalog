@@ -1,0 +1,111 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "vendor": "Microsoft",
+  "website": "https://github.com",
+  "category": "development",
+  "description": "Code hosting platform for version control and collaboration with repositories, issues, and pull requests",
+
+  "icon": {
+    "simple_icons_slug": "github",
+    "color": "#181717"
+  },
+
+  "pricing_tiers": ["free", "team", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "enterprise",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://docs.github.com/en/enterprise-cloud@latest/admin/identity-and-access-management/using-saml-for-enterprise-iam"
+      },
+      "oidc": {
+        "supported": true,
+        "min_tier": "enterprise",
+        "docs_url": "https://docs.github.com/en/enterprise-cloud@latest/admin/identity-and-access-management/using-enterprise-managed-users-for-iam/configuring-oidc-for-enterprise-managed-users"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "free",
+      "enforceable": true,
+      "enforce_min_tier": "team",
+      "methods": ["totp", "sms", "webauthn", "passkeys"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "free",
+      "can_disable": true,
+      "disable_min_tier": "enterprise"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "enterprise",
+      "forced_logout": true,
+      "concurrent_session_limit": false
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "version": "2.0",
+      "docs_url": "https://docs.github.com/en/enterprise-cloud@latest/admin/identity-and-access-management/using-saml-for-enterprise-iam/configuring-user-provisioning-with-scim-for-your-enterprise"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "enterprise"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "enterprise",
+      "retention_days": 180,
+      "export_formats": ["json", "csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "enterprise"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "enterprise"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "fedramp_moderate", "gdpr"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu"]
+    },
+    "hipaa_baa_available": false,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["source_code", "credentials", "pii", "documents"],
+    "default_risk_level": "critical"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://github.com/pricing",
+      "https://github.com/security",
+      "https://docs.github.com/en/enterprise-cloud@latest/admin/overview/about-github-enterprise-cloud"
+    ]
+  }
+}

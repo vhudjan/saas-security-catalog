@@ -1,0 +1,111 @@
+{
+  "slug": "okta",
+  "name": "Okta",
+  "vendor": "Okta",
+  "website": "https://okta.com",
+  "category": "security",
+  "description": "Identity and access management platform providing SSO, MFA, and lifecycle management",
+
+  "icon": {
+    "simple_icons_slug": "okta",
+    "color": "#007DC1"
+  },
+
+  "pricing_tiers": ["standard", "premium", "enterprise"],
+
+  "authentication": {
+    "sso": {
+      "saml": {
+        "supported": true,
+        "min_tier": "standard",
+        "idp_initiated": true,
+        "sp_initiated": true,
+        "jit_provisioning": true,
+        "docs_url": "https://developer.okta.com/docs/concepts/saml/"
+      },
+      "oidc": {
+        "supported": true,
+        "min_tier": "standard"
+      }
+    },
+    "mfa": {
+      "supported": true,
+      "min_tier": "standard",
+      "enforceable": true,
+      "enforce_min_tier": "standard",
+      "methods": ["totp", "push", "sms", "email", "webauthn", "hardware_keys", "passkeys"]
+    },
+    "password": {
+      "complexity_rules": true,
+      "min_tier_for_policy": "standard",
+      "can_disable": true,
+      "disable_min_tier": "standard"
+    },
+    "session": {
+      "configurable_timeout": true,
+      "timeout_min_tier": "standard",
+      "forced_logout": true,
+      "concurrent_session_limit": true
+    }
+  },
+
+  "provisioning": {
+    "scim": {
+      "supported": true,
+      "min_tier": "standard",
+      "version": "2.0",
+      "docs_url": "https://developer.okta.com/docs/concepts/scim/"
+    },
+    "jit": {
+      "supported": true,
+      "min_tier": "standard"
+    }
+  },
+
+  "security_features": {
+    "audit_logs": {
+      "supported": true,
+      "min_tier": "standard",
+      "retention_days": 90,
+      "export_formats": ["json", "csv"],
+      "siem_integration": true
+    },
+    "dlp": {
+      "supported": false
+    },
+    "ip_allowlist": {
+      "supported": true,
+      "min_tier": "standard"
+    },
+    "domain_claiming": {
+      "supported": true,
+      "min_tier": "standard"
+    }
+  },
+
+  "compliance": {
+    "certifications": ["soc2_type2", "iso27001", "iso27017", "iso27018", "gdpr", "hipaa", "fedramp_high"],
+    "data_residency": {
+      "supported": true,
+      "regions": ["us", "eu", "au"]
+    },
+    "hipaa_baa_available": true,
+    "dpa_available": true
+  },
+
+  "data_classification": {
+    "typical_data_types": ["pii", "credentials", "employee_data"],
+    "default_risk_level": "critical"
+  },
+
+  "metadata": {
+    "last_verified": "2026-03-25",
+    "verified_by": "community",
+    "source_urls": [
+      "https://www.okta.com/pricing/",
+      "https://trust.okta.com/",
+      "https://developer.okta.com/"
+    ],
+    "notes": "Okta is typically used as the IdP for other apps. Includes Okta Verify authenticator app."
+  }
+}
