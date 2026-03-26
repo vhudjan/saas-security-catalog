@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_ORG/saas-security-catalog.git"
+    "url": "git+https://github.com/vhudjan/saas-security-catalog.git"
   },
   "keywords": [
     "saas",
@@ -23,7 +23,7 @@
   "author": "SaaS Security Catalog Contributors",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/YOUR_ORG/saas-security-catalog/issues"
+    "url": "https://github.com/vhudjan/saas-security-catalog/issues"
   },
-  "homepage": "https://github.com/YOUR_ORG/saas-security-catalog#readme"
+  "homepage": "https://github.com/vhudjan/saas-security-catalog#readme"
 }

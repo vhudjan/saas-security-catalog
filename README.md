@@ -3,7 +3,7 @@
 > A community-driven, open-source database of SaaS application security capabilities.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Apps](https://img.shields.io/badge/dynamic/json?color=blue&label=apps&query=$.count&url=https://raw.githubusercontent.com/YOUR_ORG/saas-security-catalog/main/index.json)](./apps)
+[![Apps](https://img.shields.io/badge/dynamic/json?color=blue&label=apps&query=$.count&url=https://raw.githubusercontent.com/vhudjan/saas-security-catalog/main/index.json)](./apps)
 
 ## What is this?
 
@@ -42,10 +42,10 @@ apps/
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_ORG/saas-security-catalog.git
+git clone https://github.com/vhudjan/saas-security-catalog.git
 
 # Or fetch a single app
-curl https://raw.githubusercontent.com/YOUR_ORG/saas-security-catalog/main/apps/slack.json
+curl https://raw.githubusercontent.com/vhudjan/saas-security-catalog/main/apps/slack.json
 ```
 
 ### Icons
@@ -154,7 +154,7 @@ AI: [Reads CLAUDE.md, researches Asana, creates apps/asana.json]
 
 ### Drift-Guard
 
-This catalog was created for [Drift-Guard](https://github.com/YOUR_ORG/drift-guard-platform), an Identity Security Posture Management (ISPM) platform.
+This catalog was created for [Drift-Guard](https://github.com/vhudjan/drift-guard-platform), an Identity Security Posture Management (ISPM) platform.
 
 ### Build Your Own
 
@@ -163,7 +163,7 @@ import json
 import requests
 
 def get_app(slug):
-    url = f"https://raw.githubusercontent.com/YOUR_ORG/saas-security-catalog/main/apps/{slug}.json"
+    url = f"https://raw.githubusercontent.com/vhudjan/saas-security-catalog/main/apps/{slug}.json"
     return requests.get(url).json()
 
 slack = get_app("slack")
